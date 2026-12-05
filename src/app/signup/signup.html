@@ -54,7 +54,12 @@
           }
         </fieldset>
 
-        <button class="submit" type="submit" [disabled]="status() === 'submitting'">
+        <button
+          class="submit"
+          type="submit"
+          [disabled]="status() === 'submitting'"
+          (mousedown)="$event.preventDefault()"
+        >
           @if (status() === 'submitting') {
             Creating account
           } @else {

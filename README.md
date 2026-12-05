@@ -25,7 +25,7 @@ npm run build
 npm run e2e
 ```
 
-Or `npm run ci`. Playwright starts the mock and the app itself.
+Or `npm run ci`. Playwright starts the mock and the app itself, then runs Chromium, Firefox and WebKit.
 
 ## Layout of the code
 
@@ -62,4 +62,4 @@ Or `npm run ci`. Playwright starts the mock and the app itself.
 ## Trade-offs I accepted
 
 - The payload type is still explicit (`SignupPayload`) rather than derived from the field list. That is one extra edit when adding a field; it keeps the HTTP contract obvious in review.
-- Playwright runs Chromium only. Coverage of Firefox/WebKit would be a CI time cost with little extra signal on this page.
+- Playwright covers Chromium, Firefox and WebKit. That is enough for this page; a real device pass on iOS Safari is still the gap.

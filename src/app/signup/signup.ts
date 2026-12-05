@@ -47,7 +47,7 @@ export class Signup {
     this.form.updateValueAndValidity();
 
     if (this.form.invalid) {
-      this.focusFirstInvalid();
+      afterNextRender(() => this.focusFirstInvalid(), { injector: this.injector });
       return;
     }
 
@@ -82,7 +82,8 @@ export class Signup {
       return;
     }
     const root = this.host.nativeElement as HTMLElement;
-    root.querySelector<HTMLElement>(`#signup-${field.name}`)?.focus();
+    const control = root.querySelector<HTMLElement>(`#signup-${field.name}`);
+    control?.focus();
   }
 
   private focusBanner(): void {

@@ -2,10 +2,28 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 async function expectNoA11yViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
-    .analyze();
-  expect(results.violations).toEqual([]);
+  const browser = page.context().browser();
+  const isFirefox = browser?.browserType().name() === 'firefox';
+  let target = page;
+  let snapshot;
+
+  // Injecting axe into the live Firefox page kills the content process on the
+  // next interaction, so run the check against a copy of the markup instead.
+  if (isFirefox && browser) {
+    snapshot = await browser.newContext();
+    target = await snapshot.newPage();
+    const html = await page.content();
+    await target.setContent(html.replace('<head>', '<head><base href="http://127.0.0.1:43123/">'));
+  }
+
+  try {
+    const results = await new AxeBuilder({ page: target })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  } finally {
+    await snapshot?.close();
+  }
 }
 
 test.describe('account sign-up', () => {
