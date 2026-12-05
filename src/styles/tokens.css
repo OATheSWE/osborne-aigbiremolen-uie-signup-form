@@ -1,0 +1,44 @@
+:root {
+  --color-canvas: #eef2ee;
+  --color-surface: #fbfaf6;
+  --color-ink: #1a2420;
+  --color-muted: #3f4d47;
+  --color-line: #c5cfc8;
+  --color-accent: #0c4f3a;
+  --color-accent-hover: #08382a;
+  --color-on-accent: #fbfaf6;
+  --color-danger: #8a1f1f;
+  --color-danger-bg: #f8ecea;
+  --color-success: #0c4f3a;
+  --color-success-bg: #e4f0ea;
+  --color-focus: #0c4f3a;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-lead: 1.125rem;
+  --font-size-title: 1.75rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 600;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --measure: 36rem;
+  --control-min-height: 2.75rem;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --font-size-title: 2rem;
+  }
+}
