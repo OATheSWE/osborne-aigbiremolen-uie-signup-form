@@ -1,0 +1,21 @@
+<div class="field">
+  <label class="label" [attr.for]="controlId">{{ field().label }}</label>
+  @if (field().hint) {
+    <p class="hint" [id]="hintId">{{ field().hint }}</p>
+  }
+  <input
+    class="control"
+    [id]="controlId"
+    [attr.type]="field().controlType"
+    [attr.autocomplete]="field().autocomplete"
+    [attr.spellcheck]="field().controlType === 'email' ? 'false' : null"
+    [attr.autocapitalize]="field().controlType === 'email' ? 'none' : null"
+    [attr.aria-invalid]="showError"
+    [attr.aria-describedby]="describedBy"
+    [attr.aria-required]="true"
+    [formControl]="control()"
+  />
+  @if (showError) {
+    <p class="error" [id]="errorId">{{ errorMessage }}</p>
+  }
+</div>

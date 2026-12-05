@@ -1,0 +1,73 @@
+<a class="skip-link" href="#signup-main">Skip to sign-up form</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="wordmark">NGED</p>
+    <p class="wordmark-sub">National Grid Electricity Distribution</p>
+  </div>
+</header>
+
+<main id="signup-main" class="page">
+  @if (status() === 'success') {
+    <section class="panel" aria-labelledby="signup-success-title">
+      <h1
+        #successHeading
+        id="signup-success-title"
+        class="title"
+        tabindex="-1"
+      >
+        Account created
+      </h1>
+      <p class="lead" role="status">You can close this page.</p>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="signup-title">
+      <h1 id="signup-title" class="title">Create an account</h1>
+      <p class="lead">Enter your name and email address. We’ll only use them to create this account.</p>
+
+      @if (status() === 'error') {
+        <div
+          id="signup-error"
+          class="banner"
+          role="alert"
+          tabindex="-1"
+        >
+          <p class="banner__text">{{ errorMessage() }}</p>
+          <button type="button" class="text-button" (click)="retry()">Dismiss</button>
+        </div>
+      }
+
+      <form
+        class="form"
+        novalidate
+        [attr.aria-busy]="status() === 'submitting'"
+        (submit)="onSubmit($event)"
+      >
+        <fieldset class="fields" [disabled]="status() === 'submitting'">
+          <legend class="visually-hidden">Your details</legend>
+          @for (field of fields; track field.name) {
+            <app-form-field
+              [field]="field"
+              [control]="form.controls[field.name]"
+              [submitted]="submitted()"
+            />
+          }
+        </fieldset>
+
+        <button class="submit" type="submit" [disabled]="status() === 'submitting'">
+          @if (status() === 'submitting') {
+            Creating account
+          } @else {
+            Create account
+          }
+        </button>
+      </form>
+
+      <p class="privacy">
+        We only use this information to complete sign-up. Names and email addresses are not
+        written to application logs, and this exercise does not keep a lasting copy of what
+        you submit.
+      </p>
+    </section>
+  }
+</main>
