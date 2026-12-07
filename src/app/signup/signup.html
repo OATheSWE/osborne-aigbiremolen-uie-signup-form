@@ -1,78 +1,89 @@
 <a class="skip-link" href="#signup-main">Skip to sign-up form</a>
 
-<header class="masthead">
-  <div class="masthead__inner">
-    <p class="wordmark">NGED</p>
-    <p class="wordmark-sub">National Grid Electricity Distribution</p>
-  </div>
-</header>
+<div class="shell">
+  <aside class="hero" aria-label="National Grid Electricity Distribution">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <header class="hero__brand">
+      <p class="wordmark">NGED</p>
+      <p class="wordmark-sub">National Grid Electricity Distribution</p>
+    </header>
+    <div class="hero__copy">
+      <p class="eyebrow">Network access</p>
+      <p class="claim">The lights stay on. Your account starts here.</p>
+      <p class="aside">Three details. Then you’re on the grid.</p>
+    </div>
+  </aside>
 
-<main id="signup-main" class="page">
-  @if (status() === 'success') {
-    <section class="panel" aria-labelledby="signup-success-title">
-      <h1
-        #successHeading
-        id="signup-success-title"
-        class="title"
-        tabindex="-1"
-      >
-        Account created
-      </h1>
-      <p class="lead" role="status">You can close this page.</p>
-    </section>
-  } @else {
-    <section class="panel" aria-labelledby="signup-title">
-      <h1 id="signup-title" class="title">Create an account</h1>
-      <p class="lead">Enter your name and email address. We’ll only use them to create this account.</p>
+  <main id="signup-main" class="stage">
+    @if (status() === 'success') {
+      <section class="panel panel--success" aria-labelledby="signup-success-title">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="mark__ring" cx="32" cy="32" r="28" />
+          <path class="mark__tick" d="M18 33.5 28 43 46 22" />
+        </svg>
+        <h1 #successHeading id="signup-success-title" class="title" tabindex="-1">
+          Account created
+        </h1>
+        <p class="lead" role="status">You can close this page.</p>
+      </section>
+    } @else {
+      <section class="panel" aria-labelledby="signup-title">
+        <p class="step">Step 1 of 1</p>
+        <h1 id="signup-title" class="title">Create an account</h1>
+        <p class="lead">
+          Enter your name and email address. We’ll only use them to create this account.
+        </p>
 
-      @if (status() === 'error') {
-        <div
-          id="signup-error"
-          class="banner"
-          role="alert"
-          tabindex="-1"
+        @if (status() === 'error') {
+          <div id="signup-error" class="banner" role="alert" tabindex="-1">
+            <p class="banner__text">{{ errorMessage() }}</p>
+            <button type="button" class="text-button" (click)="retry()">Dismiss</button>
+          </div>
+        }
+
+        <form
+          class="form"
+          novalidate
+          [attr.aria-busy]="status() === 'submitting'"
+          (submit)="onSubmit($event)"
         >
-          <p class="banner__text">{{ errorMessage() }}</p>
-          <button type="button" class="text-button" (click)="retry()">Dismiss</button>
-        </div>
-      }
+          <fieldset class="fields" [disabled]="status() === 'submitting'">
+            <legend class="visually-hidden">Your details</legend>
+            @for (field of fields; track field.name; let i = $index) {
+              <app-form-field
+                [style.--i]="i"
+                [field]="field"
+                [control]="form.controls[field.name]"
+                [submitted]="submitted()"
+              />
+            }
+          </fieldset>
 
-      <form
-        class="form"
-        novalidate
-        [attr.aria-busy]="status() === 'submitting'"
-        (submit)="onSubmit($event)"
-      >
-        <fieldset class="fields" [disabled]="status() === 'submitting'">
-          <legend class="visually-hidden">Your details</legend>
-          @for (field of fields; track field.name) {
-            <app-form-field
-              [field]="field"
-              [control]="form.controls[field.name]"
-              [submitted]="submitted()"
-            />
-          }
-        </fieldset>
+          <button
+            class="submit"
+            type="submit"
+            [disabled]="status() === 'submitting'"
+            (mousedown)="$event.preventDefault()"
+          >
+            <span class="submit__shine" aria-hidden="true"></span>
+            <span class="submit__label">
+              @if (status() === 'submitting') {
+                <span class="submit__spin" aria-hidden="true"></span>
+                Creating account
+              } @else {
+                Create account
+              }
+            </span>
+          </button>
+        </form>
 
-        <button
-          class="submit"
-          type="submit"
-          [disabled]="status() === 'submitting'"
-          (mousedown)="$event.preventDefault()"
-        >
-          @if (status() === 'submitting') {
-            Creating account
-          } @else {
-            Create account
-          }
-        </button>
-      </form>
-
-      <p class="privacy">
-        We only use this information to complete sign-up. Names and email addresses are not
-        written to application logs, and this exercise does not keep a lasting copy of what
-        you submit.
-      </p>
-    </section>
-  }
-</main>
+        <p class="privacy">
+          We only use this information to complete sign-up. Names and email addresses are not
+          written to application logs, and this exercise does not keep a lasting copy of what
+          you submit.
+        </p>
+      </section>
+    }
+  </main>
+</div>

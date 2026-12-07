@@ -1,17 +1,52 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/source-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/source-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Syne;
+  src: url('/fonts/syne-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --color-canvas: #eef2ee;
-  --color-surface: #fbfaf6;
-  --color-ink: #1a2420;
-  --color-muted: #3f4d47;
-  --color-line: #c5cfc8;
-  --color-accent: #0c4f3a;
-  --color-accent-hover: #08382a;
-  --color-on-accent: #fbfaf6;
-  --color-danger: #8a1f1f;
-  --color-danger-bg: #f8ecea;
-  --color-success: #0c4f3a;
-  --color-success-bg: #e4f0ea;
-  --color-focus: #0c4f3a;
+  --color-night: #07140f;
+  --color-night-deep: #04100b;
+  --color-canvas: #07140f;
+  --color-surface: #f6f1e6;
+  --color-ink: #132019;
+  --color-muted: #4a5c54;
+  --color-line: #7a7366;
+  --color-accent: #14664b;
+  --color-accent-hover: #0e4d38;
+  --color-on-accent: #f6f1e6;
+  --color-copper: #c9a36a;
+  --color-glow: rgba(86, 196, 140, 0.22);
+  --color-danger: #9b2c2c;
+  --color-danger-bg: #f6e4e0;
+  --color-success: #14664b;
+  --color-focus: #14664b;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -20,25 +55,30 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
+  --space-8: 4.5rem;
 
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-size-body: 1rem;
+  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: Syne, 'Source Sans 3', sans-serif;
+  --font-size-body: 1.0625rem;
   --font-size-small: 0.875rem;
-  --font-size-lead: 1.125rem;
-  --font-size-title: 1.75rem;
+  --font-size-lead: 1.2rem;
+  --font-size-title: 2.35rem;
   --font-weight-regular: 400;
   --font-weight-medium: 600;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --measure: 36rem;
-  --control-min-height: 2.75rem;
+  --radius-sm: 2px;
+  --radius-md: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 420ms;
+  --measure: 26.5rem;
+  --control-min-height: 3rem;
   --focus-width: 2px;
-  --focus-offset: 2px;
+  --focus-offset: 3px;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 64rem) {
   :root {
-    --font-size-title: 2rem;
+    --font-size-title: 2.75rem;
   }
 }

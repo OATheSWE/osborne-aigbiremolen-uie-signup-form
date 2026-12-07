@@ -7,7 +7,7 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -17,11 +17,11 @@ body {
   font-size: var(--font-size-body);
   line-height: 1.5;
   color: var(--color-ink);
-  background: var(--color-canvas);
+  background: var(--color-night);
 }
 
 :focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
+  outline: var(--focus-width) solid var(--color-copper);
   outline-offset: var(--focus-offset);
 }
 
@@ -29,7 +29,7 @@ body {
   position: absolute;
   left: var(--space-3);
   top: var(--space-3);
-  z-index: 2;
+  z-index: 4;
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -46,4 +46,67 @@ body {
   overflow: hidden;
   white-space: nowrap;
   position: absolute;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-48px, -48px, 0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
