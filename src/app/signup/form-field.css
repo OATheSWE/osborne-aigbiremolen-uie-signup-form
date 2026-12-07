@@ -7,7 +7,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.35rem;
 }
 
 .label {
@@ -24,7 +24,7 @@
 .control {
   width: 100%;
   min-height: var(--control-min-height);
-  padding: 0.7rem 0.2rem 0.55rem;
+  padding: 0.45rem 0.15rem 0.4rem;
   border: 0;
   border-bottom: 1px solid var(--color-line);
   border-radius: 0;
