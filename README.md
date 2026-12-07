@@ -2,6 +2,10 @@
 
 Angular take-home for the NGED UI Engineer contract. One page: first name, last name, email, posted to a local mock that returns 200.
 
+**Live demo:** https://oatheswe.github.io/osborne-aigbiremolen-uie-signup-form/
+
+The GitHub Pages build uses an in-browser mock because Pages is static. Locally, `npm start` still talks to the Node mock.
+
 ## Run
 
 Needs Node 22.
