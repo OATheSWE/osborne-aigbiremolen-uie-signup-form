@@ -27,14 +27,14 @@ npm run e2e
 
 Or `npm run ci`. Playwright starts the mock and the app itself, then runs Chromium, Firefox and WebKit.
 
-## Layout of the code
+## Where things live
 
-- `src/app/signup/field-config.ts` — field list, validators, payload mapping. This is the place to add a question.
-- `src/app/signup/form-field.ts` — label, hint, control, error, `aria-*`.
-- `src/app/signup/signup.ts` — form state, submit, focus, loading / success / error.
-- `src/app/signup/signup.service.ts` — typed `POST /api/signup`.
-- `mock-api/server.mjs` — Node `http` server, no extra runtime.
-- `e2e/signup.spec.ts` — happy path, validation, API error, axe.
+- `src/app/signup/field-config.ts`: field list, validators, payload mapping. Add a question here.
+- `src/app/signup/form-field.ts`: label, hint, control, error, `aria-*`.
+- `src/app/signup/signup.ts`: form state, submit, focus, loading / success / error.
+- `src/app/signup/signup.service.ts`: typed `POST /api/signup`.
+- `mock-api/server.mjs`: Node `http` server, no extra runtime.
+- `e2e/signup.spec.ts`: happy path, validation, API error, axe.
 
 ## Decisions
 
