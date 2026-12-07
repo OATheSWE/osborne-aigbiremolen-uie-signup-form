@@ -9,6 +9,7 @@
     "start:api": "node mock-api/server.mjs",
     "start:app": "ng serve --host 127.0.0.1 --port 43123 --proxy-config proxy.conf.json",
     "build": "ng build",
+    "build:demo": "ng build --configuration demo",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "lint": "ng lint",
