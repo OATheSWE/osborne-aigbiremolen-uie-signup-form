@@ -95,8 +95,22 @@ body {
 }
 
 @keyframes shine {
-  to {
-    transform: translateX(220%);
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(280%);
   }
 }
 

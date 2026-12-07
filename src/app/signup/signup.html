@@ -65,7 +65,9 @@
             [disabled]="status() === 'submitting'"
             (mousedown)="$event.preventDefault()"
           >
-            <span class="submit__shine" aria-hidden="true"></span>
+            <span class="submit__clip" aria-hidden="true">
+              <span class="submit__shine"></span>
+            </span>
             <span class="submit__label">
               @if (status() === 'submitting') {
                 <span class="submit__spin" aria-hidden="true"></span>
